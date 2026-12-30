@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalmShift | Study break planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><strong>CalmShift</strong><span class="badge">Guest mode</span></header>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#checkin">Check-in</a><a href="#guides">Guides</a><a href="#progress">Progress</a><a href="#peer">Peer</a>
+  </nav>
+  <main>
+    <section id="home" class="split">
+      <div>
+        <h1>Take two minutes for your eyes</h1>
+        <p>Short breaks and quick check-ins for students who study on screens. No account needed. Your data stays on this device.</p>
+        <img src="images/eye.svg" alt="An open eye resting inside a calm green circle">
+      </div>
+      <div class="card">
+        <h2>Micro-break</h2>
+        <p id="time" role="timer">02:00</p>
+        <p id="step" aria-live="polite">Press start, then look away from your screen.</p>
+        <button type="button" id="start">Start break</button>
+        <button type="button" id="reset" class="light">Reset</button>
+      </div>
+    </section>
+
+    <section id="checkin">
+      <h2>Daily check-in</h2>
+      <form id="checkForm">
+        <fieldset><legend>How are you feeling?</legend>
+          <label><input type="radio" name="mood" value="Calm"> Calm</label>
+          <label><input type="radio" name="mood" value="Okay"> Okay</label>
+          <label><input type="radio" name="mood" value="Tired"> Tired</label>
+          <label><input type="radio" name="mood" value="Stressed"> Stressed</label>
+        </fieldset>
+        <fieldset><legend>Any discomfort?</legend>
+          <label><input type="checkbox" name="pain" value="Eye strain"> Eye strain</label>
+          <label><input type="checkbox" name="pain" value="Neck or back"> Neck or back</label>
+          <label><input type="checkbox" name="pain" value="Headache"> Headache</label>
+        </fieldset>
+        <label for="sleep">Sleep last night (hours)</label>
+        <input type="number" id="sleep" min="0" max="14" step="0.5">
+        <button type="submit">Save check-in</button>
+        <p id="checkMsg" role="status"></p>
+      </form>
+    </section>
+
+    <section id="guides">
+      <h2>Recovery guides</h2>
+      <div id="filters">
+        <button type="button" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" data-cat="eye" aria-pressed="false">Eye care</button>
+        <button type="button" data-cat="posture" aria-pressed="false">Posture</button>
+        <button type="button" data-cat="breathing" aria-pressed="false">Breathing</button>
+        <button type="button" data-cat="sleep" aria-pressed="false">Sleep</button>
+      </div>
+      <div class="grid">
+        <article data-cat="eye"><h3>20-20-20 eye rest</h3><p>Every 20 minutes, look about 20 feet away for 20 seconds.</p></article>
+        <article data-cat="posture"><h3>Neck and shoulder reset</h3><p>Sit tall, roll your shoulders back five times, then gently tilt your head to each side.</p></article>
+        <article data-cat="breathing"><h3>Box breathing</h3><p>Breathe in, hold, breathe out and hold, each for 4 seconds. Repeat four times.</p></article>
+        <article data-cat="sleep"><h3>Screen wind-down</h3><p>Try putting screens away 30 minutes before bed and dim your room lights.</p></article>
+      </div>
+      <p><small>General well-being tips, not medical advice.</small></p>
+    </section>
+
+    <section id="progress">
+      <h2>Your progress</h2>
+      <p id="summary" aria-live="polite"></p>
+      <div id="chart" aria-label="Breaks completed in the last 7 days"></div>
+      <h3>Recent check-ins</h3>
+      <ul id="history"></ul>
+      <button type="button" id="clear" class="light">Clear my data</button>
+    </section>
+
+    <section id="peer">
+      <h2>Anonymous peer tips</h2>
+      <p>This demo has no server: your tip is saved only on this device and is not shown to other people.</p>
+      <form id="tipForm">
+        <label for="tip">Your study-stress tip (10 to 150 characters)</label>
+        <textarea id="tip" rows="3" maxlength="150"></textarea>
+        <button type="submit">Save tip</button>
+        <p id="tipMsg" role="status"></p>
+      </form>
+      <ul id="tips"></ul>
+      <p>If stress feels too much to handle, contact your university counselling service or someone you trust.</p>
+    </section>
+  </main>
+  <footer><p>CalmShift, SE2011 individual project</p></footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
